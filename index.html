@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Application Tracker — Kanban + Analytics</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- AUTH MODAL -->
+  <div id="authScreen" class="overlay">
+    <div class="card auth-card">
+      <h2 id="authTitle">Welcome</h2>
+
+      <div id="authForms">
+        <!-- Signup -->
+        <div id="signupForm" class="auth-form hidden">
+          <input id="suName" placeholder="Full name" />
+          <input id="suEmail" placeholder="Email" />
+          <input id="suPass" type="password" placeholder="Password" />
+          <button id="signupBtn">Sign up</button>
+          <p class="muted">Already have an account? <a href="#" id="gotoSignin">Sign in</a></p>
+        </div>
+
+        <!-- Signin -->
+        <div id="signinForm" class="auth-form">
+          <input id="inEmail" placeholder="Email" />
+          <input id="inPass" type="password" placeholder="Password" />
+          <button id="signinBtn">Sign in</button>
+          <p class="muted">New here? <a href="#" id="gotoSignup">Create an account</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="left">
+        <h1>Job Application Tracker</h1>
+        <p class="muted small" id="userGreeting"></p>
+      </div>
+
+      <div class="right">
+        <button id="addColumnBtn" class="ghost">+ Column</button>
+        <button id="addCardBtn" class="primary">+ Add Job</button>
+        <button id="analyticsToggle" class="ghost">Analytics</button>
+        <button id="logoutBtn" class="danger">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Sidebar analytics -->
+      <aside id="analyticsPanel" class="panel animate-left hidden">
+        <h3>Analytics</h3>
+        <canvas id="statusChart" width="300" height="240"></canvas>
+        <div class="stats">
+          <div><strong id="totalCount">0</strong><span>Total</span></div>
+          <div><strong id="appliedCount">0</strong><span>Applied</span></div>
+          <div><strong id="interviewCount">0</strong><span>Interview</span></div>
+          <div><strong id="selectedCount">0</strong><span>Selected</span></div>
+          <div><strong id="rejectedCount">0</strong><span>Rejected</span></div>
+        </div>
+      </aside>
+
+      <!-- Board -->
+      <section class="board-wrap">
+        <div id="board" class="board">
+          <!-- Columns inserted dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Card Modal -->
+  <div id="cardModal" class="overlay hidden">
+    <div class="card">
+      <h3 id="cardModalTitle">Add Job</h3>
+      <input id="cCompany" placeholder="Company name" />
+      <input id="cRole" placeholder="Job role/title" />
+      <input id="cLocation" placeholder="Location (optional)" />
+      <select id="cStatus">
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Selected">Selected</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <textarea id="cNotes" placeholder="Notes (interview date, contact, etc)"></textarea>
+
+      <div class="modal-actions">
+        <button id="saveCardBtn" class="primary">Save</button>
+        <button id="cancelCardBtn" class="ghost">Cancel</button>
+        <button id="deleteCardBtn" class="danger hidden">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column rename / delete confirm -->
+  <div id="colModal" class="overlay hidden">
+    <div class="card">
+      <h3>Edit Column</h3>
+      <input id="colNameInput" />
+      <div class="modal-actions">
+        <button id="saveColBtn" class="primary">Save</button>
+        <button id="delColBtn" class="danger">Delete Column</button>
+        <button id="cancelColBtn" class="ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
